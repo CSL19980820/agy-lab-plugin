@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "lab": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/plugin/mcp-server.mjs"
+      ]
+    }
+  }
+}

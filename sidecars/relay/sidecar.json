@@ -1,0 +1,8 @@
+{
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "always",
+  "display_name": "AGY Lab Relay",
+  "description": "Passive zero-idle auto-relay bridge for background AGY Lab Codex CLI turns.",
+  "has_web_ui": false
+}

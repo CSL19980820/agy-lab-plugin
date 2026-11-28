@@ -1,0 +1,18 @@
+{
+  "name": "agy-lab",
+  "displayName": "AGY Lab",
+  "version": "0.3.0",
+  "description": "Unified model hub for Antigravity: no-login local Codex CLI (models + engineering threads), official Sign in with ChatGPT (SIWC), and OpenAI-compatible endpoints, with a native Settings-style full-page workbench and versioned GitHub updates.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "CSL19980820 (based on Fanch-hui/agy-lab)",
+    "url": "https://github.com/CSL19980820/agy-lab-plugin"
+  },
+  "homepage": "https://github.com/CSL19980820/agy-lab-plugin",
+  "repository": "https://github.com/CSL19980820/agy-lab-plugin",
+  "suggestedPrompts": [
+    "@agy-lab 打开设置面板，同步本机 Codex CLI 模型或登录 ChatGPT",
+    "@agy-lab 并行对比 Codex CLI 与第三方模型对当前架构方案的评审意见",
+    "@agy-lab 用 Codex 审查当前未提交改动并输出 Git 审计摘要"
+  ]
+}

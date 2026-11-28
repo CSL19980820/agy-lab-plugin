@@ -1,4 +1,26 @@
-# AGY Lab
+# AGY Lab Plugin (`v0.3.0`)
+
+> **Antigravity 原生融合插件版**（基于 [Fanch-hui/agy-lab](https://github.com/Fanch-hui/agy-lab) MIT 开源协议改造，零客户端补丁，兼容 Antigravity `2.36.0` 及后续版本）。完整插件文档见 [README.plugin.md](README.plugin.md)，变更日志见 [CHANGELOG.md](CHANGELOG.md)。
+
+- **三引擎合一**：① 免登录直连本机 **Codex CLI**（模型同步 + 完整工程线程与自动 Git 审计）② 官方 **Sign in with ChatGPT (SIWC)** OAuth 登录直调 OpenAI Responses API ③ **OpenAI 兼容 API / 本机模型**（DPAPI 加密 / `env:VAR`）。
+- **模型选择开关**：支持逐模型开关「加入模型选择」与设为默认，支持跨引擎多模型并行对比。
+- **原生设置风格官方 MCP App**：左侧栏独立全屏入口 + 右侧 `+` 菜单 Tab，内置 GitHub Release 版本检测。
+
+### 一键安装与更新
+
+```powershell
+# Windows PowerShell
+irm https://raw.githubusercontent.com/CSL19980820/agy-lab-plugin/main/install.ps1 | iex
+```
+
+```bash
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/CSL19980820/agy-lab-plugin/main/install.sh | bash
+```
+
+---
+
+## 上游桌面实验副本原说明（Fanch-hui/agy-lab）
 
 面向 macOS Apple Silicon 与 Windows x64 的 Antigravity 本机实验副本，支持在原生模型选择器与 Orchestrator 中使用第三方模型。Lab 使用独立的应用标识（`com.local.agy-lab`）、数据目录、系统凭据存储和 `agy-lab://` 登录回调，不覆盖原版配置或会话。
 

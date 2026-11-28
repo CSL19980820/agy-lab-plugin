@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect x="10" y="10" width="108" height="108" rx="26" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+  <defs>
+    <linearGradient id="agylab-grad" x1="28" y1="24" x2="100" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+  </defs>
+  <path d="M51 30H77M56 30V50.5L36.5 84.5C33.8 89.2 37.2 95 42.6 95H85.4C90.8 95 94.2 89.2 91.5 84.5L72 50.5V30" stroke="url(#agylab-grad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44.5 76.5H83.5L88.2 84.8C89.4 86.9 87.9 89.5 85.4 89.5H42.6C40.1 89.5 38.6 86.9 39.8 84.8L44.5 76.5Z" fill="url(#agylab-grad)" opacity="0.88"/>
+  <circle cx="58" cy="68" r="3.5" fill="#E0F2FE"/>
+  <circle cx="71" cy="61" r="2.6" fill="#C4B5FD"/>
+</svg>

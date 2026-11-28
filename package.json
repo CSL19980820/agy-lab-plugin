@@ -1,16 +1,22 @@
 {
   "name": "agy-lab",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "Local isolated experiment harness for Antigravity on macOS Apple Silicon and Windows x64 with native third-party OpenAI-compatible models, ChatGPT subscription sign-in, and optional Chinese UI integration.",
+  "description": "Unified Antigravity plugin (Codex CLI + Sign in with ChatGPT + OpenAI-compatible models) and local experiment harness.",
   "license": "MIT",
   "engines": {
     "node": ">=22.0.0"
   },
   "scripts": {
-    "test": "node --test test/*.test.cjs"
+    "test": "node --test test/*.test.cjs",
+    "build:ui": "node ui/build.mjs",
+    "test:plugin": "node ui/build.mjs && node --test test/plugin.test.mjs",
+    "install:plugin": "node scripts/install-plugin.mjs install",
+    "check:update": "node scripts/install-plugin.mjs check-update"
   },
   "devDependencies": {
-    "@electron/asar": "^4.0.0"
+    "@electron/asar": "^4.0.0",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "esbuild": "^0.28.2"
   }
 }

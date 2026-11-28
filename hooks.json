@@ -1,0 +1,12 @@
+{
+  "agy-lab-mention-router": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./hooks/pre_invocation.mjs",
+        "timeout": 10
+      }
+    ]
+  }
+}
