@@ -1,7 +1,7 @@
 {
   "name": "agy-lab",
   "displayName": "AGY Lab",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Unified model hub for Antigravity: no-login local Codex CLI (models + engineering threads), official Sign in with ChatGPT (SIWC), and OpenAI-compatible endpoints, with a native Settings-style full-page workbench and versioned GitHub updates.",
   "logo": "assets/logo.svg",
   "author": {

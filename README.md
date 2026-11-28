@@ -1,4 +1,4 @@
-# AGY Lab Plugin (`v0.3.0`)
+# AGY Lab Plugin (`v0.3.1`)
 
 > **致谢与来源声明**：本项目直接基于 **[Fanch-hui/agy-lab](https://github.com/Fanch-hui/agy-lab)**（MIT License，`Copyright (c) 2026 Fanch-hui`）进行 Antigravity 原生插件化改造与扩展，完整保留其上游历史、MIT 协议与 `lab/` 核心协议引擎；安装与体检体验借鉴自 **[INK-Q/agy-fast](https://github.com/INK-Q/agy-fast)**（MIT）；设置页卡片交互风格参考自 **[RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism)**（仅设计参考、零源码复用，完全基于 Antigravity 官方 MCP Apps 独立实现，不使用 CDP 注入）。详细说明见 [NOTICE.md](NOTICE.md)。
 >

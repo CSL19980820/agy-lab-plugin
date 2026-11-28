@@ -83,6 +83,7 @@ function inferProviderType(row) {
 function createLabStore({ dataDir, preferDpapi, siwcOptions } = {}) {
   const rootDir = resolveDataDir(dataDir);
   const connectionsFile = path.join(rootDir, 'model-connections.json');
+  const settingsFile = path.join(rootDir, 'settings.json');
   const sessionsFile = path.join(rootDir, 'sessions.json');
   const diagnosticsFile = path.join(rootDir, 'diagnostics.json');
   const siwcFile = path.join(rootDir, 'chatgpt-siwc.json');
@@ -410,7 +411,51 @@ function createLabStore({ dataDir, preferDpapi, siwcOptions } = {}) {
       nextDef.isDefault = true;
     }
     writeConnections(filtered);
+    const settings = readSettings();
+    let settingsChanged = false;
+    if (settings.orchestrator?.plannerId === id) {
+      settings.orchestrator.plannerId = '';
+      settingsChanged = true;
+    }
+    if (settings.orchestrator?.executorId === id) {
+      settings.orchestrator.executorId = '';
+      settingsChanged = true;
+    }
+    if (settingsChanged) writeSettings(settings);
     return { removed: id, remaining: filtered.length };
+  }
+
+  function readSettings() {
+    const data = readJsonFile(settingsFile, {});
+    return data && typeof data === 'object' ? data : {};
+  }
+
+  function writeSettings(data) {
+    writeJsonAtomic(settingsFile, data);
+  }
+
+  function getOrchestrator() {
+    const settings = readSettings();
+    const enabled = listConnections({ onlyPickerEnabled: true });
+    const enabledIds = new Set(enabled.map((c) => c.id));
+    const saved = settings.orchestrator || {};
+    const plannerId = enabledIds.has(saved.plannerId) ? saved.plannerId : (enabled[0]?.id || '');
+    const executorId = enabledIds.has(saved.executorId) ? saved.executorId : (enabled[1]?.id || enabled[0]?.id || '');
+    return { plannerId, executorId };
+  }
+
+  function setOrchestrator({ plannerId, executorId } = {}) {
+    const rows = readConnections();
+    const validIds = new Set(rows.map((r) => r.id));
+    const settings = readSettings();
+    const prev = settings.orchestrator || {};
+    const next = {
+      plannerId: plannerId !== undefined ? (plannerId && validIds.has(plannerId) ? plannerId : '') : (prev.plannerId || ''),
+      executorId: executorId !== undefined ? (executorId && validIds.has(executorId) ? executorId : '') : (prev.executorId || ''),
+    };
+    settings.orchestrator = next;
+    writeSettings(settings);
+    return getOrchestrator();
   }
 
   // --- Sessions ---
@@ -517,6 +562,8 @@ function createLabStore({ dataDir, preferDpapi, siwcOptions } = {}) {
     saveConnections,
     updateConnection,
     removeConnection,
+    getOrchestrator,
+    setOrchestrator,
     listSessions,
     getSession,
     upsertSession,

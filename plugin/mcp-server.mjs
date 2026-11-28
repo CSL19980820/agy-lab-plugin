@@ -432,6 +432,18 @@ export const TOOLS = [
     },
   },
   {
+    name: "agylab_set_orchestrator",
+    description:
+      "Configure AGY Lab's internal planner and executor models (chosen from enabled AGY Lab models).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        plannerId: { type: "string", description: "Connection ID for planning/design role." },
+        executorId: { type: "string", description: "Connection ID for execution role." },
+      },
+    },
+  },
+  {
     name: "agylab_check_update",
     description: "Check GitHub releases for a newer version of the AGY Lab plugin.",
     inputSchema: {
@@ -506,6 +518,7 @@ export function createToolHandler(options = {}) {
       version: getVersionInfo(),
       status: store.getStatusSummary(),
       connections: store.listConnections(),
+      orchestrator: store.getOrchestrator(),
       sessions: store.listSessions(),
       diagnostics: store.readDiagnostics().slice(0, 60),
       codex: codexStatus,
@@ -576,12 +589,25 @@ export function createToolHandler(options = {}) {
       case "agylab_update_connection": {
         const { connectionId, ...patch } = args;
         const updated = store.updateConnection(connectionId, patch);
-        return { updated, connections: store.listConnections() };
+        return {
+          updated,
+          connections: store.listConnections(),
+          orchestrator: store.getOrchestrator(),
+        };
       }
 
       case "agylab_remove_connection": {
         const result = store.removeConnection(args.connectionId);
-        return { ...result, connections: store.listConnections() };
+        return {
+          ...result,
+          connections: store.listConnections(),
+          orchestrator: store.getOrchestrator(),
+        };
+      }
+
+      case "agylab_set_orchestrator": {
+        const orchestrator = store.setOrchestrator(args);
+        return { orchestrator };
       }
 
       case "agylab_test_connection":

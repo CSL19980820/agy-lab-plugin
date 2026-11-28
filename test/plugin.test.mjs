@@ -266,6 +266,37 @@ test("MCP App protocol serves workbench resource, global+aux_pane entrypoints, a
     });
     assert.ok(openCall.result.structuredContent.version.version);
     assert.equal(openCall.result.structuredContent.initialTab, "models");
+    assert.ok(openCall.result.structuredContent.orchestrator !== undefined);
+
+    // Sync Codex model, toggle enabledInPicker off & back on, and set orchestrator
+    const syncCall = await dispatch({
+      jsonrpc: "2.0",
+      id: 51,
+      method: "tools/call",
+      params: { name: "agylab_codex_sync", arguments: { enabledInPicker: true } },
+    });
+    const cid = syncCall.result.structuredContent.saved[0].id;
+    const disableCall = await dispatch({
+      jsonrpc: "2.0",
+      id: 52,
+      method: "tools/call",
+      params: { name: "agylab_update_connection", arguments: { connectionId: cid, enabledInPicker: false } },
+    });
+    assert.equal(disableCall.result.structuredContent.updated.enabledInPicker, false);
+    const enableCall = await dispatch({
+      jsonrpc: "2.0",
+      id: 53,
+      method: "tools/call",
+      params: { name: "agylab_update_connection", arguments: { connectionId: cid, enabledInPicker: true } },
+    });
+    assert.equal(enableCall.result.structuredContent.updated.enabledInPicker, true);
+    const orchCall = await dispatch({
+      jsonrpc: "2.0",
+      id: 54,
+      method: "tools/call",
+      params: { name: "agylab_set_orchestrator", arguments: { plannerId: cid, executorId: cid } },
+    });
+    assert.equal(orchCall.result.structuredContent.orchestrator.plannerId, cid);
 
     const reviewCall = await dispatch({
       jsonrpc: "2.0",
@@ -320,10 +351,14 @@ test("plugin manifest, mcp_config, hooks, and headless relay sidecar conform to 
   ]);
   const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "plugin.json"), "utf8"));
   assert.equal(manifest.name, "agy-lab");
-  assert.equal(manifest.version, "0.3.0");
+  assert.equal(manifest.version, "0.3.1");
   for (const key of Object.keys(manifest)) {
     assert.ok(allowedPluginFields.has(key), `Unexpected plugin.json field: ${key}`);
   }
   const relay = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "sidecars/relay/sidecar.json"), "utf8"));
   assert.equal(relay.has_web_ui, false);
+  // Regression check: click handler must only bind button[data-action] so checkbox switches never get destroyed pre-change
+  const uiSrc = fs.readFileSync(path.join(REPO_ROOT, "ui/src/main.js"), "utf8");
+  assert.ok(uiSrc.includes('closest("button[data-action]")'));
+  assert.ok(uiSrc.includes('data-change="toggle-picker"'));
 });

@@ -3,6 +3,16 @@
 All notable changes to the **AGY Lab** Antigravity Plugin are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-11-28
+
+### Fixed
+- **Toggle Switch Event Collision**: Scoped global click delegation to `button[data-action]` and moved checkbox toggles to `data-change` with optimistic UI updates so enabling/disabling models works instantaneously and persists reliably.
+
+### Changed
+- **Minimal Native Settings UI**: Removed verbose gray instructional paragraphs in favor of clean scannable cards (`model + channel pill + switch`).
+- **In-Plugin Orchestrator Settings**: Added persistent AGY Lab planner/executor model selection (`agylab_set_orchestrator`) dynamically bound to enabled models.
+- **Explicit Open-Source Attribution**: Bundled `NOTICE.md` and in-app credits for `Fanch-hui/agy-lab`, `INK-Q/agy-fast`, and `RMvdesi/obsidian-prism`.
+
 ## [0.3.0] - 2026-11-28
 
 ### Added

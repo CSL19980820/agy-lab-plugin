@@ -1,6 +1,6 @@
 {
   "name": "agy-lab",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "Unified Antigravity plugin (Codex CLI + Sign in with ChatGPT + OpenAI-compatible models) and local experiment harness.",
   "license": "MIT",

@@ -1,4 +1,4 @@
-# AGY Lab — Antigravity 统一模型与 Codex 融合插件 (`v0.3.0`)
+# AGY Lab — Antigravity 统一模型与 Codex 融合插件 (`v0.3.1`)
 
 基于 [Fanch-hui/agy-lab](https://github.com/Fanch-hui/agy-lab) 与 Codex CLI 桥接能力打造的标准 **Antigravity Plugin**，无需修改客户端二进制，原生兼容 Antigravity `2.36.0` 及后续版本。
 
