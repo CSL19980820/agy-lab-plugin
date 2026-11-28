@@ -1,7 +1,10 @@
 # AGY Lab Plugin (`v0.3.0`)
 
-> **Antigravity 原生融合插件版**（基于 [Fanch-hui/agy-lab](https://github.com/Fanch-hui/agy-lab) MIT 开源协议改造，零客户端补丁，兼容 Antigravity `2.36.0` 及后续版本）。完整插件文档见 [README.plugin.md](README.plugin.md)，变更日志见 [CHANGELOG.md](CHANGELOG.md)。
+> **致谢与来源声明**：本项目直接基于 **[Fanch-hui/agy-lab](https://github.com/Fanch-hui/agy-lab)**（MIT License，`Copyright (c) 2026 Fanch-hui`）进行 Antigravity 原生插件化改造与扩展，完整保留其上游历史、MIT 协议与 `lab/` 核心协议引擎；安装与体检体验借鉴自 **[INK-Q/agy-fast](https://github.com/INK-Q/agy-fast)**（MIT）；设置页卡片交互风格参考自 **[RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism)**（仅设计参考、零源码复用，完全基于 Antigravity 官方 MCP Apps 独立实现，不使用 CDP 注入）。详细说明见 [NOTICE.md](NOTICE.md)。
+>
+> 完整插件文档见 [README.plugin.md](README.plugin.md)，变更日志见 [CHANGELOG.md](CHANGELOG.md)。
 
+- **零客户端补丁**：原生兼容 Antigravity `2.36.0` 及后续版本，不修改 `Antigravity.exe` 或 `language_server.exe`。
 - **三引擎合一**：① 免登录直连本机 **Codex CLI**（模型同步 + 完整工程线程与自动 Git 审计）② 官方 **Sign in with ChatGPT (SIWC)** OAuth 登录直调 OpenAI Responses API ③ **OpenAI 兼容 API / 本机模型**（DPAPI 加密 / `env:VAR`）。
 - **模型选择开关**：支持逐模型开关「加入模型选择」与设为默认，支持跨引擎多模型并行对比。
 - **原生设置风格官方 MCP App**：左侧栏独立全屏入口 + 右侧 `+` 菜单 Tab，内置 GitHub Release 版本检测。
@@ -17,6 +20,15 @@ irm https://raw.githubusercontent.com/CSL19980820/agy-lab-plugin/main/install.ps
 # macOS / Linux
 curl -fsSL https://raw.githubusercontent.com/CSL19980820/agy-lab-plugin/main/install.sh | bash
 ```
+
+### 致谢与借鉴清单
+
+| 来源 | 关系 | 说明 |
+| :--- | :--- | :--- |
+| [Fanch-hui/agy-lab](https://github.com/Fanch-hui/agy-lab) | **直接上游源码（MIT）** | 复用 `lab/` OpenAI Chat/Responses 协议层、模型发现、工具探测与 Sign in with ChatGPT (`siwc.cjs`) 实现 |
+| [INK-Q/agy-fast](https://github.com/INK-Q/agy-fast) | **工程设计借鉴（MIT）** | 借鉴 Antigravity 插件目录结构、`install.ps1` 远程一键安装与 `doctor` 自检交互 |
+| [RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism) | **仅视觉风格参考（无源码复用）** | 参考设置中心卡片化分组风格；本插件采用官方 MCP Apps 协议独立实现，未复用任何代码 |
+| 本地 Codex Bridge & OpenAI Codex CLI | **引擎融合** | 融合 `codex app-server` 守护通信与自动 Git 审计，吸纳 Codex CLI 作为统一模型与工程引擎 |
 
 ---
 

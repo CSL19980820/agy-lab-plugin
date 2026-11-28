@@ -18,6 +18,7 @@ const BUNDLE_ENTRIES = [
   "mcp_config.json",
   "hooks.json",
   "LICENSE",
+  "NOTICE.md",
   "CHANGELOG.md",
   "assets",
   "rules",

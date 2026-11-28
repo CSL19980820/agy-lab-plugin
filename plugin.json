@@ -5,7 +5,7 @@
   "description": "Unified model hub for Antigravity: no-login local Codex CLI (models + engineering threads), official Sign in with ChatGPT (SIWC), and OpenAI-compatible endpoints, with a native Settings-style full-page workbench and versioned GitHub updates.",
   "logo": "assets/logo.svg",
   "author": {
-    "name": "CSL19980820 (based on Fanch-hui/agy-lab)",
+    "name": "Fanch-hui (upstream) & CSL19980820 (plugin adaptation)",
     "url": "https://github.com/CSL19980820/agy-lab-plugin"
   },
   "homepage": "https://github.com/CSL19980820/agy-lab-plugin",

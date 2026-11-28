@@ -40,6 +40,14 @@ irm https://raw.githubusercontent.com/CSL19980820/agy-lab-plugin/main/install.ps
 curl -fsSL https://raw.githubusercontent.com/CSL19980820/agy-lab-plugin/main/install.sh | bash
 ```
 
+## 致谢与来源声明
+
+- **直接上游源码**：[Fanch-hui/agy-lab](https://github.com/Fanch-hui/agy-lab)（MIT License，`Copyright (c) 2026 Fanch-hui`）— 提供 `lab/` 核心协议引擎、模型发现、工具回环探测与 Sign in with ChatGPT (`siwc.cjs`) 实现。
+- **工程与安装体验借鉴**：[INK-Q/agy-fast](https://github.com/INK-Q/agy-fast)（MIT）— 借鉴标准插件结构、`install.ps1` 远程安装与 `doctor` 自检体验。
+- **设置卡片视觉风格参考**：[RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism) — 仅界面风格参考，未复用任何源码或 CDP 注入实现。
+- **Codex 引擎融合**：融合本地 Codex Bridge 守护进程与 Git 审计机制，对接官方 OpenAI Codex CLI (`codex app-server`)。
+- 完整声明见 [NOTICE.md](NOTICE.md)。
+
 ## 能力边界说明
 
 - 受 Antigravity 官方插件规范限制，插件无法修改 Antigravity 顶栏原生 Gemini 模型下拉框或向原生设置页注入 DOM；「加入模型选择」控制的是 **AGY Lab 统一模型选择池**，可通过左侧栏 **AGY Lab** 全屏入口、右侧 `+` 面板或 `@agy-lab` / `@codex` 随时调用。

@@ -654,6 +654,35 @@ function renderUpdatesTab() {
 
     <section class="section">
       <div class="section-head">
+        <h2>开源致谢与来源声明</h2>
+      </div>
+      <div class="card">
+        <div class="row">
+          <div class="row-info">
+            <div class="row-title"><span>Fanch-hui/agy-lab</span><span class="pill accent">直接上游源码 · MIT</span></div>
+            <div class="row-desc">核心 OpenAI Chat/Responses 协议层、模型发现、工具探测与 Sign in with ChatGPT (SIWC) OAuth 均来自上游源码。</div>
+          </div>
+          <button type="button" class="btn btn-sm" data-action="open-ext" data-url="https://github.com/Fanch-hui/agy-lab">访问仓库</button>
+        </div>
+        <div class="row">
+          <div class="row-info">
+            <div class="row-title"><span>INK-Q/agy-fast</span><span class="pill">工程与安装体验借鉴 · MIT</span></div>
+            <div class="row-desc">借鉴其 Antigravity 原生插件结构、一键安装与 doctor 自检流程。</div>
+          </div>
+          <button type="button" class="btn btn-sm" data-action="open-ext" data-url="https://github.com/INK-Q/agy-fast">访问仓库</button>
+        </div>
+        <div class="row">
+          <div class="row-info">
+            <div class="row-title"><span>RMvdesi/obsidian-prism</span><span class="pill">仅界面风格参考 · 无源码复用</span></div>
+            <div class="row-desc">仅参考其设置中心卡片分组视觉体验；本插件完全采用官方 MCP Apps 独立实现，不涉及 CDP 注入。</div>
+          </div>
+          <button type="button" class="btn btn-sm" data-action="open-ext" data-url="https://github.com/RMvdesi/obsidian-prism">访问仓库</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
         <h2>脱敏调用日志（不含密钥与正文）</h2>
         <button type="button" class="btn btn-sm btn-ghost" data-action="clear-diag">清空日志</button>
       </div>
@@ -889,6 +918,10 @@ document.addEventListener("click", async (e) => {
   }
   if (action === "open-release" && state.updateInfo?.releaseUrl) {
     app.openLink({ url: state.updateInfo.releaseUrl }).catch(() => {});
+    return;
+  }
+  if (action === "open-ext" && btn.dataset.url) {
+    app.openLink({ url: btn.dataset.url }).catch(() => {});
     return;
   }
 
